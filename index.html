@@ -1,778 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammad Salim Farhat</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Farhat | Software Engineer</title>
+<meta name="description" content="Mohammad Farhat, software engineer in Beirut. Business applications, REST APIs, SQL databases and cloud infrastructure on AWS. Master of Science in Information Systems and Data Intelligence.">
+<link rel="canonical" href="https://mohamadsalimfarhat.github.io/About-me/">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-        :root {
-            --ink: #0f0f0f;
-            --paper: #f5f2ec;
-            --accent: #c8402a;
-            --mid: #6b6b6b;
-            --rule: #d4cfc6;
-            --white: #ffffff;
-        }
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mohammad Farhat | Software Engineer">
+<meta property="og:description" content="Business applications, REST APIs, SQL databases and cloud infrastructure on AWS. Based in Beirut, Lebanon.">
+<meta property="og:url" content="https://mohamadsalimfarhat.github.io/About-me/">
+<meta property="og:image" content="https://mohamadsalimfarhat.github.io/About-me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammad Farhat, Software Engineer, Beirut">
+<meta property="profile:first_name" content="Mohammad">
+<meta property="profile:last_name" content="Farhat">
+<meta name="twitter:card" content="summary_large_image">
 
-        html { scroll-behavior: smooth; }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://mohamadsalimfarhat.github.io/About-me/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mohammad Farhat",
+    "alternateName": "Mohammad Salim Farhat",
+    "jobTitle": "Software Engineer",
+    "url": "https://mohamadsalimfarhat.github.io/About-me/",
+    "image": "https://mohamadsalimfarhat.github.io/About-me/og-image.png",
+    "worksFor": { "@type": "Organization", "name": "OTS – Overseas Trading and Services", "url": "https://ots-int.com" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lebanese University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Beirut", "addressCountry": "LB" },
+    "knowsAbout": ["Software engineering", "REST API design", "SQL", "Authentication and authorization", "AWS", "Terraform", "Docker", "Linux", "Python", "C#"],
+    "sameAs": ["https://www.linkedin.com/in/mohammad-salim-farhat/", "https://github.com/MohamadSalimFarhat"]
+  }
+}
+</script>
 
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--paper);
-            color: var(--ink);
-            font-size: 16px;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+/* Tokens: warm paper, ink, one red accent. Every text colour passes WCAG AA (4.5:1) on its background. */
+:root {
+  --bg: #f6f3ee;
+  --surface: #ffffff;
+  --ink: #16140f;
+  --muted: #514d46;
+  --accent: #a8361f;
+  --accent-ink: #ffffff;
+  --rule: #ddd5c8;
+  --chip: #efe8dc;
+  --dark-band: #16140f;
+  --dark-band-ink: #f6f3ee;
+  --dark-band-muted: #c9c2b6;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --max: 1080px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --surface: #1c1b18;
+    --ink: #f1ece4;
+    --muted: #bdb6aa;
+    --accent: #f08c71;
+    --accent-ink: #16140f;
+    --rule: #34302a;
+    --chip: #26241f;
+    --dark-band: #0d0c0b;
+    --dark-band-ink: #f1ece4;
+    --dark-band-muted: #bdb6aa;
+  }
+}
 
-        /* ── HEADER ── */
-        header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: var(--paper);
-            border-bottom: 1px solid var(--rule);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 5vw;
-            height: 60px;
-        }
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            color: var(--ink);
-            text-decoration: none;
-        }
-        nav { display: flex; gap: 2rem; }
-        nav a {
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--mid);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        nav a:hover { color: var(--accent); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+h1, h2, h3, .brand, .num, .company { font-variant-numeric: lining-nums; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--bg); padding: .6rem 1rem; z-index: 200; text-decoration: none; }
+.skip:focus { top: 1rem; }
+.wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
 
-        /* ── HERO ── */
-        .hero {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            padding-top: 60px;
-        }
-        .hero-left {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 8vw 6vw 8vw 8vw;
-            border-right: 1px solid var(--rule);
-        }
-        .hero-label {
-            font-size: 0.7rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-        }
-        .hero-name {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 5vw, 5.5rem);
-            font-weight: 700;
-            line-height: 1.05;
-            margin-bottom: 2rem;
-        }
-        .hero-name em {
-            font-style: italic;
-            color: var(--accent);
-        }
-        .hero-bio {
-            font-size: 1.05rem;
-            color: var(--mid);
-            max-width: 42ch;
-            margin-bottom: 3rem;
-            line-height: 1.8;
-        }
-        .hero-links {
-            display: flex; gap: 1rem; flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.7rem 1.5rem;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border: 1px solid var(--ink);
-            color: var(--ink);
-            transition: all 0.25s;
-            background: transparent;
-        }
-        .btn:hover { background: var(--ink); color: var(--paper); }
-        .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-        .btn-filled { background: var(--accent); color: var(--white); border-color: var(--accent); }
-        .btn-filled:hover { background: var(--ink); border-color: var(--ink); }
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap; padding: .3rem 0; }
+.nav a:hover { color: var(--ink); }
+.nav .nav-cta { color: var(--accent-ink); background: var(--accent); padding: .45rem .9rem; border-radius: 6px; }
+.nav .nav-cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
 
-        .hero-right {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 8vw 8vw 8vw 6vw;
-            background: var(--ink);
-            color: var(--paper);
-        }
-        .stat-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        .stat-item .num {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--white);
-            line-height: 1;
-            display: block;
-        }
-        .stat-item .label {
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(245,242,236,0.5);
-            margin-top: 0.4rem;
-            display: block;
-        }
-        .contact-list {
-            border-top: 1px solid rgba(245,242,236,0.15);
-            padding-top: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-        .contact-list a, .contact-list span {
-            font-size: 0.85rem;
-            color: rgba(245,242,236,0.6);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: color 0.2s;
-        }
-        .contact-list a:hover { color: var(--paper); }
-        .contact-icon {
-            width: 16px; height: 16px;
-            opacity: 0.4;
-            flex-shrink: 0;
-        }
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.2rem; border-radius: 8px;
+  font-weight: 500; font-size: .95rem; text-decoration: none;
+  border: 1.5px solid var(--ink); color: var(--ink); background: transparent;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn svg { width: 18px; height: 18px; flex: none; }
 
-        /* ── SECTIONS ── */
-        section { padding: 7rem 8vw; border-bottom: 1px solid var(--rule); }
-        .section-header {
-            display: flex; align-items: baseline; gap: 1.5rem;
-            margin-bottom: 4rem;
-        }
-        .section-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.9rem;
-            color: var(--accent);
-            font-style: italic;
-        }
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.8rem, 3vw, 2.8rem);
-            font-weight: 600;
-        }
-        .section-rule {
-            flex: 1;
-            height: 1px;
-            background: var(--rule);
-            margin-left: 1rem;
-        }
+/* Hero */
+.hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3rem; align-items: start; }
+.eyebrow { margin: 0 0 1rem; color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.hero h1 { margin: 0 0 1.2rem; font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.01em; }
+.lead { margin: 0 0 1rem; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.45; font-weight: 500; }
+.hero p.intro { margin: 0 0 1.8rem; color: var(--muted); max-width: 60ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.glance { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.6rem 1.6rem .6rem; }
+.glance h2 { margin: 0 0 1rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.glance dl { margin: 0; }
+.glance dt { font-size: .8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.glance dd { margin: .15rem 0 1.1rem; }
 
-        /* ── EXPERIENCE / PROJECTS ── */
-        .exp-grid { display: flex; flex-direction: column; gap: 0; }
-        .exp-item {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 0 3rem;
-            padding: 2.5rem 0;
-            border-bottom: 1px solid var(--rule);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.5s, transform 0.5s;
-        }
-        .exp-item.visible { opacity: 1; transform: none; }
-        .exp-meta { padding-top: 0.15rem; }
-        .exp-date {
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--mid);
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-        .exp-company {
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--ink);
-        }
-        .exp-role {
-            font-size: 1.2rem;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-        }
-        .exp-project {
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1rem;
-        }
-        .exp-body { color: var(--mid); font-size: 0.95rem; list-style: none; }
-        .exp-body li {
-            padding-left: 1.2rem;
-            position: relative;
-            margin-bottom: 0.4rem;
-            line-height: 1.65;
-        }
-        .exp-body li::before {
-            content: "—";
-            position: absolute; left: 0;
-            color: var(--rule);
-        }
-        .tags {
-            display: flex; flex-wrap: wrap; gap: 0.5rem;
-            margin-top: 1.2rem;
-        }
-        .tag {
-            font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            padding: 0.25rem 0.7rem;
-            border: 1px solid var(--rule);
-            color: var(--mid);
-        }
-        .tag-accent { border-color: var(--accent); color: var(--accent); }
+/* Sections */
+.section { padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+.section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.2rem; }
+.section-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.15; }
+.section-head .num { font-family: var(--serif); font-style: italic; color: var(--accent); }
+.section-head::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.section-intro { margin: -1rem 0 2rem; color: var(--muted); max-width: 65ch; }
 
-        /* ── EDUCATION ── */
-        .edu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        .edu-card {
-            border: 1px solid var(--rule);
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .edu-card::before {
-            content: '';
-            position: absolute; top: 0; left: 0;
-            width: 3px; height: 100%;
-            background: var(--accent);
-        }
-        .edu-deg {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            line-height: 1.3;
-        }
-        .edu-school {
-            font-size: 0.85rem;
-            color: var(--mid);
-            margin-bottom: 0.3rem;
-        }
-        .edu-year {
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.6rem;
-        }
+/* Focus areas */
+.focus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 1.4rem; }
+.focus h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.focus p { margin: 0; color: var(--muted); font-size: .97rem; }
 
-        /* ── SKILLS ── */
-        .skills-layout {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 3rem;
-        }
-        .skill-group h4 {
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            font-weight: 500;
-            color: var(--accent);
-            margin-bottom: 1.2rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid var(--rule);
-        }
-        .skill-list { list-style: none; }
-        .skill-list li {
-            font-size: 0.93rem;
-            color: var(--mid);
-            padding: 0.4rem 0;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
-        }
-        .skill-list li:hover { color: var(--ink); border-color: var(--rule); }
-        .skill-list li strong { color: var(--ink); font-weight: 500; }
+/* Experience */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.job { display: grid; grid-template-columns: 210px 1fr; gap: 2.5rem; padding: 2rem 0; border-top: 1px solid var(--rule); }
+.job:first-child { border-top: 0; padding-top: 0; }
+.job-meta .dates { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.job-meta .company { display: block; margin-top: .3rem; font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.job h3 { margin: 0 0 .35rem; font-size: 1.2rem; }
+.job .context { margin: 0 0 .8rem; color: var(--muted); font-style: italic; font-size: .97rem; }
+.job ul { margin: 0; padding-left: 1.1rem; }
+.job li { margin: .35rem 0; }
+.job li::marker { color: var(--accent); }
+.job .links { margin: .9rem 0 0; font-size: .93rem; color: var(--muted); }
+.badge { display: inline-block; margin-left: .4rem; padding: .1rem .55rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
 
-        /* ── FOOTER ── */
-        footer {
-            padding: 3rem 8vw;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .footer-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-        .footer-copy {
-            font-size: 0.8rem;
-            color: var(--mid);
-        }
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.project { display: flex; flex-direction: column; }
+.project .kind { margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
+.project h3 { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+.project p { margin: 0 0 .9rem; color: var(--muted); font-size: .97rem; }
+.project ul { margin: 0 0 1.2rem; padding-left: 1.1rem; font-size: .95rem; }
+.project li { margin: .3rem 0; }
+.project li::marker { color: var(--accent); }
+.project .status { font-size: .85rem; color: var(--muted); margin-top: auto; padding-top: .4rem; border-top: 1px solid var(--rule); }
+.project .project-link { display: inline-block; margin-top: .7rem; font-weight: 700; }
 
-        /* ── ANIMATIONS ── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: none; }
-        }
-        .hero-left > * {
-            opacity: 0;
-            animation: fadeUp 0.6s forwards;
-        }
-        .hero-label { animation-delay: 0.1s; }
-        .hero-name { animation-delay: 0.25s; }
-        .hero-bio { animation-delay: 0.4s; }
-        .hero-links { animation-delay: 0.55s; }
-        .stat-grid { animation: fadeUp 0.6s 0.3s forwards; opacity: 0; }
-        .contact-list { animation: fadeUp 0.6s 0.5s forwards; opacity: 0; }
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; }
+.skills h3 { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips li { background: var(--chip); border: 1px solid var(--rule); border-radius: 999px; padding: .2rem .75rem; font-size: .92rem; }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-delay: 0ms !important;
-                transition-duration: 0.01ms !important;
-            }
-            .hero-left > *, .stat-grid, .contact-list { opacity: 1; }
-            .exp-item { opacity: 1; transform: none; }
-        }
+/* Education */
+.edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.edu h3 { margin: 0 0 .3rem; font-size: 1.1rem; line-height: 1.35; }
+.edu .school { margin: 0; color: var(--muted); }
+.edu .years { margin: 0 0 .6rem; font-size: .85rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+.edu .thesis { margin: .8rem 0 0; font-size: .95rem; }
 
-        /* ── MOBILE ── */
-        @media (max-width: 768px) {
-            .hero { grid-template-columns: 1fr; }
-            .hero-left { border-right: none; border-bottom: 1px solid rgba(245,242,236,0.15); padding: 10vw 6vw; }
-            .hero-right { padding: 8vw 6vw; }
-            nav { gap: 1rem; }
-            nav a { font-size: 0.7rem; letter-spacing: 0.08em; }
-            .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-            .exp-meta { display: flex; gap: 1.5rem; align-items: baseline; flex-wrap: wrap; }
-        }
-    </style>
+/* Contact */
+.contact { background: var(--dark-band); color: var(--dark-band-ink); border-bottom: 0; }
+.contact .section-head::after { background: #3a362f; }
+.contact .section-head .num { color: #f08c71; }
+.contact p { color: var(--dark-band-muted); max-width: 60ch; margin: 0 0 1.6rem; }
+.contact .btn { color: var(--dark-band-ink); border-color: var(--dark-band-ink); }
+.contact .btn:hover { background: var(--dark-band-ink); color: var(--dark-band); }
+.contact .btn-primary { background: #f08c71; border-color: #f08c71; color: #16140f; }
+.contact .btn-primary:hover { background: var(--dark-band-ink); border-color: var(--dark-band-ink); }
+.contact .email { font-size: 1.15rem; color: var(--dark-band-ink); }
+footer { background: var(--dark-band); color: var(--dark-band-muted); font-size: .88rem; padding: 1.4rem 0 2rem; border-top: 1px solid #3a362f; }
+
+/* Small screens */
+@media (max-width: 960px) {
+  .focus { grid-template-columns: repeat(2, 1fr); }
+  .projects { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  body { font-size: 1rem; }
+  .site-header .wrap { flex-wrap: wrap; padding: .6rem 0; min-height: 0; gap: .3rem; }
+  .nav { width: 100%; gap: 1.1rem; padding-bottom: .2rem; }
+  .hero { padding: 2.6rem 0 2.4rem; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .section { padding: 3.2rem 0; }
+  .job { grid-template-columns: 1fr; gap: .6rem; }
+  .focus, .skills, .edu { grid-template-columns: 1fr; }
+  html { scroll-padding-top: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .site-header, .skip, .cta-row, .nav-cta { display: none; }
+  .contact, footer { background: none; color: #000; }
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-    <a href="#" class="logo">MSF</a>
-    <nav>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">Mohammad Farhat</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Focus</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="Mohammad_Farhat_CV.pdf" download>Download CV</a>
     </nav>
+  </div>
 </header>
 
-<!-- HERO -->
-<div class="hero" id="about">
-    <div class="hero-left">
-        <span class="hero-label">Technical Analyst &middot; Cloud &amp; Infrastructure</span>
-        <h1 class="hero-name">Mohammad<br><em>Salim</em><br>Farhat</h1>
-        <p class="hero-bio">
-            Technical analyst with a Master's in Information Systems &amp; Data Intelligence
-            from the Lebanese University. I work across cloud (AWS, Azure), databases and
-            monitoring, networking, and Windows infrastructure, after two years building and
-            deploying .NET platforms. I read the logs and query the database myself instead
-            of escalating and waiting.
-        </p>
-        <div class="hero-links">
-            <a href="mailto:mhmdfarhat4@gmail.com" class="btn btn-filled">Get in Touch</a>
-            <a href="https://github.com/MohamadSalimFarhat" class="btn" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.linkedin.com/in/mohammad-salim-farhat" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Software Engineer · Beirut, Lebanon</p>
+        <h1 id="hero-title">Mohammad Farhat</h1>
+        <p class="lead">I build business applications end to end: the data model, secure APIs, and the cloud infrastructure they run on.</p>
+        <p class="intro">Software engineer with a Master of Science in Information Systems and Data Intelligence from the Lebanese University. I have built features for a brokerage platform, managed releases for a development team, completed an intensive cloud and DevOps program, and now develop multilingual web platforms for a trading company in Beirut.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="Mohammad_Farhat_CV.pdf" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            Download CV <span class="sr-only">(PDF)</span>
+          </a>
+          <a class="btn" href="mailto:mhmdfarhat4@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/mohammad-salim-farhat/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href="https://github.com/MohamadSalimFarhat" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
+      </div>
+      <aside class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">At a glance</h2>
+        <dl>
+          <dt>Currently</dt>
+          <dd>Full-Stack Developer at OTS – Overseas Trading and Services</dd>
+          <dt>Core strengths</dt>
+          <dd>SQL and data modeling · REST APIs, authentication and RBAC · AWS, Terraform and Docker</dd>
+          <dt>Education</dt>
+          <dd>M.Sc. Information Systems and Data Intelligence, Lebanese University</dd>
+          <dt>Open to</dt>
+          <dd>Software Engineer, Software Developer and Cloud &amp; DevOps roles</dd>
+        </dl>
+      </aside>
     </div>
-    <div class="hero-right">
-        <div class="stat-grid">
-            <div class="stat-item">
-                <span class="num">4+</span>
-                <span class="label">Years Building Software</span>
-            </div>
-            <div class="stat-item">
-                <span class="num">6</span>
-                <span class="label">Projects Shipped</span>
-            </div>
-            <div class="stat-item">
-                <span class="num">MSc</span>
-                <span class="label">Information Systems</span>
-            </div>
-            <div class="stat-item">
-                <span class="num">3</span>
-                <span class="label">Companies Worked</span>
-            </div>
-        </div>
-        <div class="contact-list">
-            <a href="mailto:mhmdfarhat4@gmail.com">
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1"/></svg>
-                mhmdfarhat4@gmail.com
-            </a>
-            <a href="tel:+96178857132">
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.4 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
-                +961 78 857 132
-            </a>
-            <span>
-                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
-                Beirut, Lebanon
-            </span>
-        </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">01</span><h2 id="work-title">What I work on</h2></div>
+      <div class="focus">
+        <article class="card">
+          <h3>Software engineering</h3>
+          <p>Object-oriented design, data structures and algorithms, and system design, with Python and C# as my main languages.</p>
+        </article>
+        <article class="card">
+          <h3>Backend, APIs and data</h3>
+          <p>REST API design, authentication and authorization, role-based access control, and relational data modeling in PostgreSQL and SQL Server.</p>
+        </article>
+        <article class="card">
+          <h3>Cloud and DevOps</h3>
+          <p>AWS, infrastructure as code with Terraform and Ansible, Docker, Linux and continuous integration with GitHub Actions.</p>
+        </article>
+        <article class="card">
+          <h3>Business applications</h3>
+          <p>Software that runs real operations: sales, inventory, accounting and payroll, company web platforms, and digitized public services.</p>
+        </article>
+      </div>
     </div>
-</div>
+  </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-    <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">Experience</h2>
-        <div class="section-rule"></div>
-    </div>
-
-    <div class="exp-grid">
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">05/2026 – 07/2026</span>
-                <span class="exp-company">Techvitis</span>
-            </div>
-            <div>
-                <div class="exp-role">Technical Analyst</div>
-                <div class="exp-project">Cloud · Databases · Networking · Windows</div>
-                <ul class="exp-body">
-                    <li>Administered Sybase ASE databases and built monitoring dashboards and alerts in Splunk and PRTG.</li>
-                    <li>Provisioned AWS environments with Terraform and CloudFormation: VPCs, EC2, S3, IAM, RDS.</li>
-                    <li>Managed users, groups, and roles in Microsoft Entra ID (Azure AD).</li>
-                    <li>Designed and troubleshot networks in GNS3, including VLANs and inter-VLAN routing.</li>
-                    <li>Administered Windows Server: installation, roles and features, core infrastructure services.</li>
-                    <li>Built CI/CD pipelines in Jenkins and GitHub Actions; ran containers on Docker and Kubernetes.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">AWS</span>
-                    <span class="tag tag-accent">Terraform</span>
-                    <span class="tag">Entra ID</span>
-                    <span class="tag">Sybase ASE</span>
-                    <span class="tag">Splunk</span>
-                    <span class="tag">PRTG</span>
-                    <span class="tag">GNS3</span>
-                    <span class="tag">Windows Server</span>
-                    <span class="tag">Jenkins</span>
-                    <span class="tag">Kubernetes</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">03/2025 – 10/2025</span>
-                <span class="exp-company">UniMades</span>
-            </div>
-            <div>
-                <div class="exp-role">Full-Stack Developer</div>
-                <div class="exp-project">Finkit Financial Platform</div>
-                <ul class="exp-body">
-                    <li>Deployed and maintained the platform on QA servers over Remote Desktop, configuring IIS sites, application pools, and bindings.</li>
-                    <li>Investigated issues raised against QA builds, tracing them through application logs and database queries.</li>
-                    <li>Owned the release workflow on GitHub: branch merges, conflict resolution, and build preparation for each deployment.</li>
-                    <li>Containerized development environments with Docker so every developer ran the same setup.</li>
-                    <li>Developed backend and frontend features on the platform, working in Agile sprints tracked in Jira.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">ABP / .NET</span>
-                    <span class="tag">Razor Pages</span>
-                    <span class="tag">IIS</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">GitHub</span>
-                    <span class="tag">Jira</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">06/2024 – 09/2024</span>
-                <span class="exp-company">IDS Company</span>
-            </div>
-            <div>
-                <div class="exp-role">Full-Stack Developer Intern</div>
-                <div class="exp-project">Activity Club Portal</div>
-                <ul class="exp-body">
-                    <li>Built the Activity Club Portal with .NET and React, including a back-office system with role-based access control.</li>
-                    <li>Designed the relational data model and REST API layer; collaborated through Git and GitHub.</li>
-                    <li>Tested and debugged features against the API using Postman before handoff.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">.NET</span>
-                    <span class="tag tag-accent">React</span>
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">Postman</span>
-                    <span class="tag">RBAC</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-    <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Projects</h2>
-        <div class="section-rule"></div>
-    </div>
-
-    <div class="exp-grid">
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">Team Project</span>
-                <span class="exp-company">Academic</span>
-            </div>
-            <div>
-                <div class="exp-role">Smart Attendance Tracking System</div>
-                <div class="exp-project">React · .NET 8 · Firebase</div>
-                <ul class="exp-body">
-                    <li>Built a full-stack attendance system with JWT authentication, granular role-based access control, and IP-based check-in verification.</li>
-                    <li>Integrated real-time push notifications via Firebase and generated attendance reports in PDF and Excel.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">React</span>
-                    <span class="tag tag-accent">.NET 8</span>
-                    <span class="tag">Firebase</span>
-                    <span class="tag">JWT</span>
-                    <span class="tag">RBAC</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">Team Project</span>
-                <span class="exp-company">Academic</span>
-            </div>
-            <div>
-                <div class="exp-role">Hospital Pharmacy Data Analysis Platform</div>
-                <div class="exp-project">Python · Flask · PostgreSQL · Celery · Docker</div>
-                <ul class="exp-body">
-                    <li>Contributed to a data analysis platform processing 800k+ hospital pharmacy records.</li>
-                    <li>Developed data ingestion pipelines and integrated predictive models with Scikit-learn and XGBoost to support dashboards and drug dispensing analytics.</li>
-                    <li>Built on a modular Flask architecture with background task processing via Celery and Redis.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">Python</span>
-                    <span class="tag tag-accent">Flask</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Celery</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Scikit-learn</span>
-                    <span class="tag">XGBoost</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">Personal Project</span>
-                <span class="exp-company">Web App</span>
-            </div>
-            <div>
-                <div class="exp-role">Doctors Productivity</div>
-                <div class="exp-project">PHP · MySQL</div>
-                <ul class="exp-body">
-                    <li>Developed a web app to track doctor attendance and working hours with session-based authentication.</li>
-                    <li>Built an admin interface for managing records and time logs, backed by a schema designed for reporting.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag tag-accent">PHP</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Sessions</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="exp-item">
-            <div class="exp-meta">
-                <span class="exp-date">Personal Project</span>
-                <span class="exp-company">Cloud</span>
-            </div>
-            <div>
-                <div class="exp-role">Go + MongoDB Cluster Deployment</div>
-                <div class="exp-project">Docker Compose · Kubernetes</div>
-                <ul class="exp-body">
-                    <li>Built and deployed a Go + MongoDB application using Docker Compose and Kubernetes.</li>
-                    <li>Implemented deployments, services, and horizontal scaling on a live cluster.</li>
-                </ul>
-                <div class="tags">
-                    <span class="tag">Go</span>
-                    <span class="tag">MongoDB</span>
-                    <span class="tag">Kubernetes</span>
-                    <span class="tag">Docker Compose</span>
-                    <span class="tag">AWS</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-    <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Education</h2>
-        <div class="section-rule"></div>
-    </div>
-    <div class="edu-grid">
-        <div class="edu-card">
-            <div class="edu-year">Sep 2025 – Mar 2026</div>
-            <div class="edu-deg">Master 2 of Science — Information Systems &amp; Data Intelligence</div>
-            <div class="edu-school">Lebanese University, Faculty of Science · Beirut, Lebanon</div>
-        </div>
-        <div class="edu-card">
-            <div class="edu-year">Sep 2021 – Aug 2024</div>
-            <div class="edu-deg">Bachelor of Science — Computer Science</div>
-            <div class="edu-school">Lebanese University, Faculty of Science · Beirut, Lebanon</div>
-        </div>
-    </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-    <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title">Skills</h2>
-        <div class="section-rule"></div>
-    </div>
-    <div class="skills-layout">
-        <div class="skill-group">
-            <h4>Cloud</h4>
-            <ul class="skill-list">
-                <li><strong>AWS</strong> — EC2, S3, VPC, IAM, RDS</li>
-                <li><strong>Azure</strong></li>
-                <li>Entra ID / Active Directory</li>
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">02</span><h2 id="exp-title">Experience</h2></div>
+      <ol class="timeline">
+        <li class="job">
+          <div class="job-meta"><span class="dates">Sep 2026 – Present</span><span class="company">OTS – Overseas Trading and Services</span></div>
+          <div>
+            <h3>Full-Stack Developer <span class="badge">Current</span></h3>
+            <ul>
+              <li>Develop and maintain the company's multilingual web platform in Arabic, English and French: the corporate site, its admin dashboard and two brand sites.</li>
+              <li>Built a generator-sizing tool (15–500 kVA) that turns a customer's power, fuel and space requirements into a structured quote request.</li>
+              <li>Implemented technical SEO across all sites from one shared configuration: localized routing with hreflang, schema.org structured data and crawler rules.</li>
+              <li>Built the product website for Baladiya360, a management system for Lebanese municipalities.</li>
             </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Databases &amp; Monitoring</h4>
-            <ul class="skill-list">
-                <li><strong>Sybase ASE</strong></li>
-                <li><strong>SQL Server</strong></li>
-                <li>PostgreSQL</li>
-                <li>MySQL</li>
-                <li>Splunk</li>
-                <li>PRTG</li>
-                <li>SQL analysis</li>
+            <p class="links">Public sites: <a href="https://ots-int.com" target="_blank" rel="noopener">ots-int.com<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://www.mainz-generators.com" target="_blank" rel="noopener">mainz-generators.com<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://www.leomax.info" target="_blank" rel="noopener">leomax.info<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-meta"><span class="dates">May 2026 – Aug 2026</span><span class="company">Techvitis</span></div>
+          <div>
+            <h3>Technical Analyst Intern, Cloud &amp; Infrastructure</h3>
+            <p class="context">Three-month training program delivered mainly through hands-on lab environments.</p>
+            <ul>
+              <li>Designed and deployed a three-tier web application on AWS across two availability zones, with public and private subnets, a load balancer, auto scaling and a private managed database, then load-tested it.</li>
+              <li>Provisioned infrastructure as code with Terraform and automated server configuration with Ansible playbooks.</li>
+              <li>Ran containerized web services with Docker on Linux, granting them storage access through an IAM role instead of stored credentials.</li>
+              <li>Administered Linux servers (updates, host firewalls, SSH key access) and automated nightly backups to cloud storage with Bash and cron.</li>
+              <li>Wrote a Bash tool to analyze the company's production web-server logs for bot traffic and brute-force logins.</li>
             </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Networking &amp; Systems</h4>
-            <ul class="skill-list">
-                <li><strong>Windows Server</strong></li>
-                <li>GNS3</li>
-                <li>VLANs &amp; routing</li>
-                <li>TCP/IP</li>
-                <li>IIS</li>
-                <li>Linux</li>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-meta"><span class="dates">Mar 2025 – Oct 2025</span><span class="company">UniMade Solutions</span></div>
+          <div>
+            <h3>Full-Stack Developer</h3>
+            <ul>
+              <li>Developed and maintained backend and frontend features in C# and .NET for Finkit, a brokerage platform for risk monitoring, transaction tracking and automated reporting, connected to external trading servers.</li>
+              <li>Managed the team's Git workflow: reviewed and merged branches, resolved conflicts and prepared releases.</li>
+              <li>Deployed builds to the QA environment and troubleshot deployment and configuration issues before release.</li>
+              <li>Implemented features from functional specifications with team leads, and used Docker for environment setup.</li>
             </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Automation &amp; CI/CD</h4>
-            <ul class="skill-list">
-                <li><strong>Terraform</strong></li>
-                <li>CloudFormation</li>
-                <li>Ansible</li>
-                <li>Jenkins</li>
-                <li>GitHub Actions</li>
-                <li>Git / GitHub</li>
+          </div>
+        </li>
+        <li class="job">
+          <div class="job-meta"><span class="dates">Jun 2024 – Sep 2024</span><span class="company">Integrated Digital Systems (IDS)</span></div>
+          <div>
+            <h3>Full-Stack Developer Intern</h3>
+            <ul>
+              <li>Developed a club management web portal with .NET and React, designing its relational data model and REST API and implementing role-based access control for the back-office.</li>
+              <li>Implemented event scheduling and lookup management, and tested the API with Postman.</li>
             </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Containers</h4>
-            <ul class="skill-list">
-                <li><strong>Docker</strong></li>
-                <li><strong>Kubernetes</strong></li>
-                <li>Docker Compose</li>
-            </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Development</h4>
-            <ul class="skill-list">
-                <li><strong>C# / ASP.NET Core</strong></li>
-                <li><strong>Python</strong></li>
-                <li>JavaScript / React</li>
-                <li>SQL</li>
-                <li>REST API design</li>
-            </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Tools &amp; Practices</h4>
-            <ul class="skill-list">
-                <li>Jira</li>
-                <li>Postman</li>
-                <li>Agile</li>
-                <li>Log analysis</li>
-                <li>Technical documentation</li>
-            </ul>
-        </div>
-        <div class="skill-group">
-            <h4>Languages Spoken</h4>
-            <ul class="skill-list">
-                <li><strong>Arabic</strong> — Native</li>
-                <li><strong>English</strong> — Fluent</li>
-            </ul>
-        </div>
+          </div>
+        </li>
+      </ol>
     </div>
-</section>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">03</span><h2 id="proj-title">Selected projects</h2></div>
+      <div class="projects">
+        <article class="card project">
+          <p class="kind">Multi-tenant SaaS</p>
+          <h3>FlooringStack</h3>
+          <p>A business management platform for flooring companies: sales, contracts, purchasing, inventory, accounting and payroll in one system.</p>
+          <ul>
+            <li>Multi-tenant architecture with a separate database for each client company.</li>
+            <li>One access-control model enforced in both the interface and the API.</li>
+            <li>Financial integrity rules enforced at the database layer.</li>
+            <li>Containerized cloud deployment with automated tests in a GitHub Actions pipeline.</li>
+          </ul>
+          <p class="status">Co-developed with a partner · in client pilot</p>
+          <a class="project-link" href="https://flooring-demo-twowaytech.vercel.app" target="_blank" rel="noopener">View the live demo<span class="sr-only"> of FlooringStack (opens in a new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="kind">Digital public service</p>
+          <h3>Baladiya360</h3>
+          <p>A traffic-ticketing system that replaces paper ticket books in Lebanese municipalities.</p>
+          <ul>
+            <li>Offline-first mobile app: officers issue and print tickets without connectivity, and the app synchronizes when back online.</li>
+            <li>Role-based web dashboard for payments, field activity and auditing.</li>
+            <li>Public QR page where drivers check a ticket's status; unpaid tickets are referred to court automatically.</li>
+          </ul>
+          <p class="status">Pilot-ready</p>
+          <a class="project-link" href="https://baladiya360.com" target="_blank" rel="noopener">Visit the website<span class="sr-only"> of Baladiya360 (opens in a new tab)</span></a>
+        </article>
+        <article class="card project">
+          <p class="kind">Master's research</p>
+          <h3>Federated learning for 6G networks</h3>
+          <p>Thesis on orchestrating network resources across multiple domains while keeping each operator's data private.</p>
+          <ul>
+            <li>Multi-domain network simulation and a reinforcement-learning baseline in Python.</li>
+            <li>Federated multi-agent setup comparing aggregation strategies.</li>
+            <li>Differential-privacy module and an experiment harness for repeatable runs.</li>
+          </ul>
+          <p class="status">Lebanese University · 2026</p>
+          <a class="project-link" href="https://github.com/MohamadSalimFarhat/adaptive-feddrqn-6g-orchestration" target="_blank" rel="noopener">Read the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">04</span><h2 id="skills-title">Skills</h2></div>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul class="chips"><li>Python</li><li>C#</li><li>JavaScript</li><li>SQL</li><li>Bash</li></ul>
+        </div>
+        <div>
+          <h3>Backend and APIs</h3>
+          <ul class="chips"><li>.NET</li><li>REST API design</li><li>Authentication &amp; authorization</li><li>RBAC</li></ul>
+        </div>
+        <div>
+          <h3>Databases</h3>
+          <ul class="chips"><li>PostgreSQL</li><li>SQL Server</li><li>Relational data modeling</li></ul>
+        </div>
+        <div>
+          <h3>Cloud and DevOps</h3>
+          <ul class="chips"><li>AWS</li><li>Terraform</li><li>Ansible</li><li>Docker</li><li>Kubernetes fundamentals</li><li>GitHub Actions</li><li>Linux</li></ul>
+        </div>
+        <div>
+          <h3>Web</h3>
+          <ul class="chips"><li>React</li><li>Astro</li><li>Multilingual and RTL sites</li><li>Technical SEO</li></ul>
+        </div>
+        <div>
+          <h3>Engineering practice</h3>
+          <ul class="chips"><li>OOP</li><li>Data structures &amp; algorithms</li><li>System design</li><li>Git workflow &amp; code review</li></ul>
+        </div>
+      </div>
+      <p class="section-intro" style="margin:2rem 0 0">Spoken languages: Arabic (native), English (fluent).</p>
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-labelledby="edu-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">05</span><h2 id="edu-title">Education</h2></div>
+      <div class="edu">
+        <article class="card">
+          <p class="years">2025 – 2026</p>
+          <h3>Master of Science in Information Systems and Data Intelligence</h3>
+          <p class="school">Lebanese University, Beirut</p>
+          <p class="thesis">Thesis: Federated Deep Reinforcement Learning for Privacy-Preserving and Sustainable 6G Orchestration.</p>
+        </article>
+        <article class="card">
+          <p class="years">2021 – 2024</p>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p class="school">Lebanese University, Faculty of Sciences, Beirut</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head"><span class="num" aria-hidden="true">06</span><h2 id="contact-title">Contact</h2></div>
+      <p>I am open to Software Engineer, Software Developer and Cloud &amp; DevOps roles. Email is the fastest way to reach me.</p>
+      <p><a class="email" href="mailto:mhmdfarhat4@gmail.com">mhmdfarhat4@gmail.com</a></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="Mohammad_Farhat_CV.pdf" download>Download CV <span class="sr-only">(PDF)</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/mohammad-salim-farhat/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn" href="https://github.com/MohamadSalimFarhat" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-    <span class="footer-name">Mohammad Salim Farhat</span>
-    <span class="footer-copy">Beirut, Lebanon · <a href="mailto:mhmdfarhat4@gmail.com" style="color:inherit;text-decoration:none;">mhmdfarhat4@gmail.com</a></span>
+  <div class="wrap">© 2026 Mohammad Farhat · Beirut, Lebanon</div>
 </footer>
-
-<script>
-    // Scroll-reveal for experience and project items
-    const items = document.querySelectorAll('.exp-item');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => entry.target.classList.add('visible'), i * 80);
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    items.forEach(item => observer.observe(item));
-</script>
 </body>
 </html>
